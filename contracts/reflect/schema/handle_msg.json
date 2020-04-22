@@ -17,7 +17,7 @@
             "msgs": {
               "type": "array",
               "items": {
-                "$ref": "#/definitions/CosmosMsg"
+                "$ref": "#/definitions/CosmosMsg_for_NativeMsg"
               }
             }
           }
@@ -98,7 +98,7 @@
         }
       }
     },
-    "CosmosMsg": {
+    "CosmosMsg_for_NativeMsg": {
       "anyOf": [
         {
           "type": "object",
