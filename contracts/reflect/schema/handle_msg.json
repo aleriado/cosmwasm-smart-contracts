@@ -17,7 +17,7 @@
             "msgs": {
               "type": "array",
               "items": {
-                "$ref": "#/definitions/CosmosMsg"
+                "$ref": "#/definitions/CosmosMsg_for_CustomMsg"
               }
             }
           }
@@ -98,7 +98,7 @@
         }
       }
     },
-    "CosmosMsg": {
+    "CosmosMsg_for_CustomMsg": {
       "anyOf": [
         {
           "type": "object",
@@ -114,11 +114,11 @@
         {
           "type": "object",
           "required": [
-            "native"
+            "custom"
           ],
           "properties": {
-            "native": {
-              "$ref": "#/definitions/NativeMsg"
+            "custom": {
+              "$ref": "#/definitions/CustomMsg"
             }
           }
         },
@@ -135,11 +135,20 @@
         }
       ]
     },
-    "HumanAddr": {
-      "type": "string"
-    },
-    "NativeMsg": {
+    "CustomMsg": {
+      "description": "CustomMsg is an override of CosmosMsg::Custom to show this works and can be extended in the contract",
       "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "debug"
+          ],
+          "properties": {
+            "debug": {
+              "type": "string"
+            }
+          }
+        },
         {
           "type": "object",
           "required": [
@@ -152,6 +161,9 @@
           }
         }
       ]
+    },
+    "HumanAddr": {
+      "type": "string"
     },
     "Uint128": {
       "type": "string"
