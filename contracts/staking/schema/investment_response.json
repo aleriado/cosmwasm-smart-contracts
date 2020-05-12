@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "InvestmentResponse",
+  "type": "object",
+  "required": [
+    "exit_tax",
+    "min_withdrawl",
+    "nominal_value",
+    "owner",
+    "staked_tokens",
+    "token_supply",
+    "validator"
+  ],
+  "properties": {
+    "exit_tax": {
+      "description": "this is how much the owner takes as a cut when someone unbonds",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Decimal9"
+        }
+      ]
+    },
+    "min_withdrawl": {
+      "description": "This is the minimum amount we will pull out to reinvest, as well as a minumum that can be unbonded (to avoid needless staking tx)",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Uint128"
+        }
+      ]
+    },
+    "nominal_value": {
+      "$ref": "#/definitions/Decimal9"
+    },
+    "owner": {
+      "description": "owner created the contract and takes a cut",
+      "allOf": [
+        {
+          "$ref": "#/definitions/HumanAddr"
+        }
+      ]
+    },
+    "staked_tokens": {
+      "$ref": "#/definitions/Coin"
+    },
+    "token_supply": {
+      "$ref": "#/definitions/Uint128"
+    },
+    "validator": {
+      "description": "All tokens are bonded to this validator",
+      "allOf": [
+        {
+          "$ref": "#/definitions/HumanAddr"
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "Coin": {
+      "type": "object",
+      "required": [
+        "amount",
+        "denom"
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/definitions/Uint128"
+        },
+        "denom": {
+          "type": "string"
+        }
+      }
+    },
+    "Decimal9": {
+      "description": "Decimal9 represents a fixed-point decimal value with 9 fractional digits. That is Decimal9(1_000_000_000) == 1",
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    },
+    "HumanAddr": {
+      "type": "string"
+    },
+    "Uint128": {
+      "type": "string"
+    }
+  }
+}
