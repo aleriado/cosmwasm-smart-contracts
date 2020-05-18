@@ -172,6 +172,7 @@ impl Querier for MockQuerier {
             Err(e) => {
                 return Err(SystemError::InvalidRequest {
                     error: format!("Parsing QueryRequest: {}", e),
+                    request: Binary(bin_request.to_vec()),
                 })
             }
         };
